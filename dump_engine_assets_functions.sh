@@ -33,15 +33,13 @@ function dump_engine_assets() {
 		force_dump=false
 	fi
 
-	if [ -d "${path_to_UnityInstallations}/$1" ]; then
-		if [ $force_dump = false ] && [ -f "$(dirname "$0")/EngineAssets/$1.json" ]; then
-			echo Already Dumped $1
-		else
-			echo Dumping $1...
-			rm -f ${path_to_EngineAssetsJson}
-			"${path_to_EngineFileExtractor}" "`wslpath -w ${path_to_UnityInstallations}`"/$1 --silent
-			cp ${path_to_EngineAssetsJson} $(dirname "$0")/EngineAssets/$1.json
-		fi
+	if [ $force_dump = false ] && [ -f "$(dirname "$0")/EngineAssets/$1.json" ]; then
+		echo Already Dumped $1
+	elif [ -d "${path_to_UnityInstallations}/$1" ]; then
+		echo Dumping $1...
+		rm -f ${path_to_EngineAssetsJson}
+		"${path_to_EngineFileExtractor}" "`wslpath -w ${path_to_UnityInstallations}`"/$1 --silent
+		cp ${path_to_EngineAssetsJson} $(dirname "$0")/EngineAssets/$1.json
 	else
 		echo Unity $1 missing, skipped
 	fi
